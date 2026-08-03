@@ -3,16 +3,16 @@ import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ArrowDownRight, ArrowUpRight, X, Volume2, VolumeX } from 'lucide-react';
 import './styles.css';
-import felixDogAvatar from './assets/felix-dog-avatar.png';
+import felixDogAvatar from './assets/optimized/felix-dog-avatar.jpg';
 import nulaVideo from './assets/nula.mp4';
-import productAgentEco from './assets/product-agenteco.png';
-import productAgentSim from './assets/product-agentsim.png';
-import productFaceMoji from './assets/product-facemoji.png';
-import productLlmBattle from './assets/product-llm-battle.png';
-import productNula from './assets/product-nula.png';
-import productOpsWorkflow from './assets/product-ops-workflow.png';
-import productPromptKey from './assets/product-promptkey.png';
-import productTradingAgent from './assets/product-tradingagent.png';
+import productAgentEco from './assets/optimized/product-agenteco.jpg';
+import productAgentSim from './assets/optimized/product-agentsim.jpg';
+import productFaceMoji from './assets/optimized/product-facemoji.jpg';
+import productLlmBattle from './assets/optimized/product-llm-battle.jpg';
+import productNula from './assets/optimized/product-nula.jpg';
+import productOpsWorkflow from './assets/optimized/product-ops-workflow.jpg';
+import productPromptKey from './assets/optimized/product-promptkey.jpg';
+import productTradingAgent from './assets/optimized/product-tradingagent.jpg';
 
 const assetMap = {
   'felix-dog-avatar.png': felixDogAvatar,
@@ -599,6 +599,13 @@ function Contact() {
 
 function App() {
   useEffect(() => {
+    const preloadVideo = document.createElement('link');
+    preloadVideo.rel = 'preload';
+    preloadVideo.as = 'video';
+    preloadVideo.href = asset('nula.mp4');
+    preloadVideo.type = 'video/mp4';
+    document.head.appendChild(preloadVideo);
+
     const resetHorizontalScroll = () => {
       document.documentElement.scrollLeft = 0;
       document.body.scrollLeft = 0;
@@ -616,6 +623,7 @@ function App() {
     }), { threshold: 0.16, rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.page-section .section-wrap, .contact-wrap').forEach((target) => observer.observe(target));
     return () => {
+      preloadVideo.remove();
       observer.disconnect();
       window.removeEventListener('hashchange', resetHorizontalScroll);
       window.removeEventListener('resize', resetHorizontalScroll);
