@@ -3,8 +3,31 @@ import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ArrowDownRight, ArrowUpRight, X, Volume2, VolumeX } from 'lucide-react';
 import './styles.css';
+import felixDogAvatar from './assets/felix-dog-avatar.png';
+import nulaVideo from './assets/nula.mp4';
+import productAgentEco from './assets/product-agenteco.png';
+import productAgentSim from './assets/product-agentsim.png';
+import productFaceMoji from './assets/product-facemoji.png';
+import productLlmBattle from './assets/product-llm-battle.png';
+import productNula from './assets/product-nula.png';
+import productOpsWorkflow from './assets/product-ops-workflow.png';
+import productPromptKey from './assets/product-promptkey.png';
+import productTradingAgent from './assets/product-tradingagent.png';
 
-const asset = (path) => `${import.meta.env.BASE_URL}assets/${path}`;
+const assetMap = {
+  'felix-dog-avatar.png': felixDogAvatar,
+  'nula.mp4': nulaVideo,
+  'product-agenteco.png': productAgentEco,
+  'product-agentsim.png': productAgentSim,
+  'product-facemoji.png': productFaceMoji,
+  'product-llm-battle.png': productLlmBattle,
+  'product-nula.png': productNula,
+  'product-ops-workflow.png': productOpsWorkflow,
+  'product-promptkey.png': productPromptKey,
+  'product-tradingagent.png': productTradingAgent,
+};
+
+const asset = (path) => assetMap[path];
 
 const workCards = [
   {
