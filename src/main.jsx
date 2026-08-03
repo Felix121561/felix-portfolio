@@ -4,7 +4,6 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDownRight, ArrowUpRight, X, Volume2, VolumeX } from 'lucide-react';
 import './styles.css';
 import felixDogAvatar from './assets/optimized/felix-dog-avatar.jpg';
-import nulaVideo from './assets/nula.mp4';
 import productAgentEco from './assets/optimized/product-agenteco.jpg';
 import productAgentSim from './assets/optimized/product-agentsim.jpg';
 import productFaceMoji from './assets/optimized/product-facemoji.jpg';
@@ -16,7 +15,7 @@ import productTradingAgent from './assets/optimized/product-tradingagent.jpg';
 
 const assetMap = {
   'felix-dog-avatar.png': felixDogAvatar,
-  'nula.mp4': nulaVideo,
+  'nula.mp4': '/assets/nula.mp4',
   'product-agenteco.png': productAgentEco,
   'product-agentsim.png': productAgentSim,
   'product-facemoji.png': productFaceMoji,
@@ -304,6 +303,7 @@ function Hero() {
   const edgeVideo = useRef(null);
   const [sound, setSound] = useState(false);
   const [activeWork, setActiveWork] = useState(null);
+  const [videoReady, setVideoReady] = useState(false);
   useEffect(() => {
     document.body.classList.toggle('modal-open', Boolean(activeWork));
     return () => document.body.classList.remove('modal-open');
@@ -403,10 +403,10 @@ function Hero() {
   return (
     <>
       <section ref={heroRef} id="home" className={`hero${activeWork ? ' is-modal-open' : ''}`}>
-        <video ref={fillVideo} className="hero-video-fill" src={asset('nula.mp4')} autoPlay loop muted playsInline preload="auto" aria-hidden="true" />
+        {videoReady && <video ref={fillVideo} className="hero-video-fill" src={asset('nula.mp4')} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" />}
         <div className="hero-video-focus" aria-hidden="true">
-          <video ref={edgeVideo} className="hero-video-edge" src={asset('nula.mp4')} autoPlay loop muted playsInline preload="auto" />
-          <video ref={video} className="hero-video" src={asset('nula.mp4')} autoPlay loop muted playsInline preload="auto" />
+          {videoReady && <video ref={edgeVideo} className="hero-video-edge" src={asset('nula.mp4')} autoPlay loop muted playsInline preload="metadata" />}
+          <video ref={video} className="hero-video" src={asset('nula.mp4')} autoPlay loop muted playsInline preload="auto" onCanPlay={() => setVideoReady(true)} />
         </div>
         <div className="hero-filter" />
         <div className="hero-frame">
@@ -599,13 +599,6 @@ function Contact() {
 
 function App() {
   useEffect(() => {
-    const preloadVideo = document.createElement('link');
-    preloadVideo.rel = 'preload';
-    preloadVideo.as = 'video';
-    preloadVideo.href = asset('nula.mp4');
-    preloadVideo.type = 'video/mp4';
-    document.head.appendChild(preloadVideo);
-
     const resetHorizontalScroll = () => {
       document.documentElement.scrollLeft = 0;
       document.body.scrollLeft = 0;
@@ -623,7 +616,6 @@ function App() {
     }), { threshold: 0.16, rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.page-section .section-wrap, .contact-wrap').forEach((target) => observer.observe(target));
     return () => {
-      preloadVideo.remove();
       observer.disconnect();
       window.removeEventListener('hashchange', resetHorizontalScroll);
       window.removeEventListener('resize', resetHorizontalScroll);
